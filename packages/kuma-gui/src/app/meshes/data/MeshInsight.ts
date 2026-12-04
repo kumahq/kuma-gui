@@ -2,8 +2,7 @@ import { Resource } from '@/app/resources/data/Resource'
 import type { paths } from '@kumahq/kuma-http-api'
 
 type KumaMeshInsightCollection = paths['/mesh-insights']['get']['responses']['200']['content']['application/json']
-// @TODO(types): once the types are correct here we can remove the omit
-type KumaMeshInsight = Omit<paths['/mesh-insights/{name}']['get']['responses']['200']['content']['application/json'], 'labels' | 'kri' | 'mesh'>
+type KumaMeshInsight = paths['/mesh-insights/{name}']['get']['responses']['200']['content']['application/json']
 type MeshInsightsResources = Record<string, { total: number }>
   & Record<
     | 'MeshService'

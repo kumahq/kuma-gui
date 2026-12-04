@@ -1,11 +1,7 @@
 import type { Dependencies, ResponseHandler } from '#mocks'
 import type { paths } from '@kumahq/kuma-http-api'
 
-type MeshInsights = paths['/mesh-insights']['get']['responses']['200']['content']['application/json']
-// @TODO(types): once the types are correct here we can remove the omit
-type MeshInsightsResponse = Omit<MeshInsights, 'items'> & {
-  items: Omit<MeshInsights['items'][number], 'labels' | 'kri' | 'mesh'>[]
-}
+type MeshInsightsResponse = paths['/mesh-insights']['get']['responses']['200']['content']['application/json']
 
 export default ({ fake, pager, env }: Dependencies): ResponseHandler => (req) => {
   const query = req.url.searchParams
