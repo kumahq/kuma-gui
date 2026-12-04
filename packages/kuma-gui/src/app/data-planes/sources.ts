@@ -78,6 +78,24 @@ export const sources = ({ baseUrl, fetch }: Options) => {
                 content: YAML.stringify(res.data),
               }
             })
+            prev.push(async () => {
+              const res = await http.GET('/meshes/{mesh}/dataplanes/{name}', {
+                params: {
+                  path: {
+                    mesh,
+                    name,
+                  },
+                  // @ts-expect-error - query type not in OAS
+                  query: {
+                    format: 'kubernetes',
+                  },
+                },
+              })
+              return {
+                name: 'dataplane.kubernetes.yaml',
+                content: YAML.stringify(res.data),
+              }
+            })
             break
           case 'policies':
             prev.push(async () => {
