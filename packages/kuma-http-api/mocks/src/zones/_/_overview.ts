@@ -1,8 +1,7 @@
 import type { Dependencies, ResponseHandler } from '#mocks'
 import type { paths } from '@kumahq/kuma-http-api'
 
-// @TODO(types): once the types are correct here we can remove the omit
-type ZoneOverviewResponse = Omit<paths['/zones/{name}/_overview']['get']['responses']['200']['content']['application/json'], 'labels' | 'mesh'>
+type ZoneOverviewResponse = paths['/zones/{name}/_overview']['get']['responses']['200']['content']['application/json']
 
 export default ({ env, fake }: Dependencies): ResponseHandler => (req) => {
   const params = req.params

@@ -1,10 +1,7 @@
 import type { Dependencies, ResponseHandler } from '#mocks'
 import type { paths } from '@kumahq/kuma-http-api'
 
-// @TODO(types): once the types are correct here we can remove the omit
 type ZoneOverviewsResponse = paths['/zones/_overview']['get']['responses']['200']['content']['application/json']
-type ZoneOverview = Omit<ZoneOverviewsResponse['items'][number], 'mesh' | 'labels'>
-type ZoneOverviewsBody = Omit<ZoneOverviewsResponse, 'items'> & { items: ZoneOverview[] }
 
 export default ({ fake, pager, env }: Dependencies): ResponseHandler => (req) => {
   const query = req.url.searchParams
@@ -131,6 +128,6 @@ export default ({ fake, pager, env }: Dependencies): ResponseHandler => (req) =>
         }
       }),
       next,
-    } satisfies ZoneOverviewsBody,
+    } satisfies ZoneOverviewsResponse,
   }
 }
